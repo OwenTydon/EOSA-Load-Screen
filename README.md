@@ -7,6 +7,23 @@
 
 [下载安装包](https://github.com/OwenTydon/EOSA-Load-Screen/releases/download/v0.1.0/eosa_load_screen-v0.1.0.zip) · [更新日志与已知限制](CHANGELOG.md)
 
+## 支持的框架
+
+**支持 ESX、QBCore 和 Qbox，也可在无框架（Standalone）服务器上运行。** 无需额外安装框架或手动选择框架，保留 [config.lua](config.lua) 中的 `Config.Framework = 'auto'` 即可。
+
+[客户端脚本](client.lua) 同时监听以下事件，收到任意一个就关闭加载页。
+
+| 服务器环境 | 触发关闭的事件 |
+| --- | --- |
+| ESX | `esx:playerLoaded` |
+| QBCore | `QBCore:Client:OnPlayerLoaded` |
+| Qbox（qbx_core） | `QBCore:Client:OnPlayerLoaded` 或 `qbx_core:client:playerLoaded` |
+| 无框架或自定义框架 | `spawnmanager` 或其他出生脚本触发的 `playerSpawned` |
+
+若服务器使用自定义选角或出生流程，请确认客户端会收到上述事件之一。若都未收到，插件默认在客户端脚本启动 **90 秒** 后关闭加载页，可通过 `Config.MaxShowSeconds` 调整。
+
+以上为 v0.1.0 已接入的事件，尚未逐一完成各框架的实机测试。部分选角脚本会提前关闭加载页。
+
 ## 界面导览
 
 全屏背景会缓慢推近，画面上、下边缘用渐变压暗，让浅色文字在亮背景上也容易辨认。服务器标识和操作卡片分布在四周，中间留给场景画面。
@@ -132,7 +149,6 @@ autoplayMuted: true,
 
 ## 进服与排查
 
-- 页面监听玩家出生及 ESX、QBCore、Qbox 的角色加载事件。框架可能提前关闭加载页。可在 [config.lua](config.lua) 调整 `Config.MaxShowSeconds`，默认从客户端脚本启动起计时 90 秒。
 - 图片不显示时，检查文件名大小写和相对路径。音乐信息异常时先核对资源目录名，再查看[已知限制](CHANGELOG.md)。
 - 提交问题时请附框架、复现步骤和已去除敏感信息的错误日志。
 
