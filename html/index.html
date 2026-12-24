@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EOSA Load Screen 进服加载</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="slides"></div>
+  <div id="vignette"></div>
+
+  <div id="brand">
+    <img id="brand-logo" alt="">
+    <div>
+      <div id="server-name"></div>
+      <div id="server-subtitle"></div>
+    </div>
+  </div>
+
+  <div id="side-panels">
+    <div class="panel open" id="panel-staff">
+      <button class="panel-head"><span class="panel-title" data-i18n="staff">管理团队</span><span class="chev"></span></button>
+      <div class="panel-body"><div id="staff-grid"></div></div>
+    </div>
+    <div class="panel" id="panel-news">
+      <button class="panel-head"><span class="panel-title" data-i18n="news">更新 / 新闻</span><span class="chev"></span></button>
+      <div class="panel-body"><div id="news-list" class="text-list"></div></div>
+    </div>
+    <div class="panel" id="panel-rules">
+      <button class="panel-head"><span class="panel-title" data-i18n="rules">服务器规则</span><span class="chev"></span></button>
+      <div class="panel-body"><div id="rules-list" class="text-list"></div></div>
+    </div>
+    <div class="panel" id="panel-info">
+      <button class="panel-head"><span class="panel-title" data-i18n="info">服务器信息</span><span class="chev"></span></button>
+      <div class="panel-body"><div id="contact-list" class="text-list"></div></div>
+    </div>
+    <div class="panel" id="panel-gallery">
+      <button class="panel-head"><span class="panel-title" data-i18n="gallery">图库</span><span class="chev"></span></button>
+      <div class="panel-body"><div id="gallery-grid"></div></div>
+    </div>
+  </div>
+
+  <div id="music-card">
+    <div id="music-top">
+      <img id="music-cover" alt="">
+      <div id="music-meta">
+        <div id="music-title"></div>
+        <div id="music-artist" style="display:none"></div>
+      </div>
+    </div>
+    <input id="music-progress" type="range" min="0" max="1000" value="0">
+    <div id="music-controls">
+      <button id="btn-prev" title="上一首"><svg viewBox="0 0 24 24" width="15" height="15" fill="#c9ccd1"><rect x="5" y="5" width="3" height="14" rx="1"/><path d="M20 5v14L9 12z"/></svg></button>
+      <button id="btn-play" title="暂停/继续"><svg viewBox="0 0 24 24" width="15" height="15" fill="#c9ccd1"><path d="M7 4l13 8-13 8z"/></svg></button>
+      <button id="btn-next" title="下一首"><svg viewBox="0 0 24 24" width="15" height="15" fill="#c9ccd1"><rect x="16" y="5" width="3" height="14" rx="1"/><path d="M4 5v14l11-7z"/></svg></button>
+      <button id="btn-mute" title="静音/取消静音"><svg viewBox="0 0 24 24" width="16" height="16"><path d="M4 9v6h4l6 5V4L8 9H4z" fill="none" stroke="#c9ccd1" stroke-width="2" stroke-linejoin="round"/><path d="M17 9a4.5 4.5 0 0 1 0 6" fill="none" stroke="#c9ccd1" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <input id="music-volume" type="range" min="0" max="100" value="20" title="音量">
+      <span id="music-time">0:00 / 0:00</span>
+    </div>
+    <button id="playlist-head"><span data-i18n="playlist">播放列表</span><span class="chev"></span></button>
+    <div id="playlist-body"><div id="playlist-list"></div></div>
+  </div>
+
+  <div id="load-area">
+    <div id="load-track"><div id="load-fill"></div></div>
+    <div id="load-tip"></div>
+    <div id="load-text"><span data-i18n="loading">加载中…</span> <span id="load-percent">0%</span></div>
+  </div>
+
+  <audio id="bgm" preload="auto"></audio>
+  <script src="locales.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
